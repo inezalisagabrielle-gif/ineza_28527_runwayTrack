@@ -1,58 +1,56 @@
 
-      ACID                                                                                                                                                                                              
-----------                                                                                                                                                                                              
-       702                                                                                                                                                                                              
+      ACID
+----------
+       702
+
+1 row selected.
 
 
-Index dropped.
+Index IDX_FLIGHT_SCHEDULES_AIRCRAFT_ID dropped.
 
 
 PL/SQL procedure successfully completed.
 
 ===== BEFORE: no index on flight_schedules.aircraft_id =====
-old   2: SELECT flight_id, flight_number, sched_dep_time FROM flight_schedules WHERE aircraft_id = &v_aircraft_id
-new   2: SELECT flight_id, flight_number, sched_dep_time FROM flight_schedules WHERE aircraft_id =        702
 
 Explained.
 
 
-PLAN_TABLE_OUTPUT                                                                                                                                                                                       
+PLAN_TABLE_OUTPUT
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Plan hash value: 3832037490                                                                                                                                                                             
-                                                                                                                                                                                                        
--------------------------------------------------------------------                                                                                                                                     
-| Id  | Operation         | Name             | Rows  | Cost (%CPU)|                                                                                                                                     
--------------------------------------------------------------------                                                                                                                                     
-|   0 | SELECT STATEMENT  |                  |     6 |     9   (0)|                                                                                                                                     
-|   1 |  TABLE ACCESS FULL| FLIGHT_SCHEDULES |     6 |     9   (0)|                                                                                                                                     
--------------------------------------------------------------------                                                                                                                                     
+Plan hash value: 3832037490
+
+-------------------------------------------------------------------
+| Id  | Operation         | Name             | Rows  | Cost (%CPU)|
+-------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |                  |     6 |     9   (0)|
+|   1 |  TABLE ACCESS FULL| FLIGHT_SCHEDULES |     6 |     9   (0)|
+-------------------------------------------------------------------
 
 8 rows selected.
 
 
-Index created.
+Index IDX_FLIGHT_SCHEDULES_AIRCRAFT_ID created.
 
 
 PL/SQL procedure successfully completed.
 
 ===== AFTER: FK index idx_flight_schedules_aircraft_id =====
-old   2: SELECT flight_id, flight_number, sched_dep_time FROM flight_schedules WHERE aircraft_id = &v_aircraft_id
-new   2: SELECT flight_id, flight_number, sched_dep_time FROM flight_schedules WHERE aircraft_id =        702
 
 Explained.
 
 
-PLAN_TABLE_OUTPUT                                                                                                                                                                                       
+PLAN_TABLE_OUTPUT
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Plan hash value: 3950347369                                                                                                                                                                             
-                                                                                                                                                                                                        
------------------------------------------------------------------------------------------------------                                                                                                   
-| Id  | Operation                           | Name                             | Rows  | Cost (%CPU)|                                                                                                   
------------------------------------------------------------------------------------------------------                                                                                                   
-|   0 | SELECT STATEMENT                    |                                  |     6 |     7   (0)|                                                                                                   
-|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| FLIGHT_SCHEDULES                 |     6 |     7   (0)|                                                                                                   
-|   2 |   INDEX RANGE SCAN                  | IDX_FLIGHT_SCHEDULES_AIRCRAFT_ID |     6 |     1   (0)|                                                                                                   
------------------------------------------------------------------------------------------------------                                                                                                   
+Plan hash value: 3950347369
+
+-----------------------------------------------------------------------------------------------------
+| Id  | Operation                           | Name                             | Rows  | Cost (%CPU)|
+-----------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                    |                                  |     6 |     7   (0)|
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| FLIGHT_SCHEDULES                 |     6 |     7   (0)|
+|   2 |   INDEX RANGE SCAN                  | IDX_FLIGHT_SCHEDULES_AIRCRAFT_ID |     6 |     1   (0)|
+-----------------------------------------------------------------------------------------------------
 
 9 rows selected.
 

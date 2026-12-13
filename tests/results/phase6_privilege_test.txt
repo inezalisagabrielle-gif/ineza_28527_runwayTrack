@@ -1,0 +1,65 @@
+== intruder_user (CREATE SESSION only) ==
+Connected.
+SELECT COUNT(*) FROM ineza_admin.runway_slots
+                                 *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+UPDATE ineza_admin.runways SET runway_status = 'CLOSED'
+                   *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+BEGIN ineza_admin.pkg_runway_mgmt.cancel_slot(1, 'hack'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'INEZA_ADMIN.PKG_RUNWAY_MGMT' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+== airline_viewer (read-only role) ==
+Connected.
+
+SLOTS_VISIBLE
+-------------
+         1828
+
+DELETE FROM ineza_admin.vw_airline_slot_board
+                        *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+DELETE FROM ineza_admin.runway_slots
+                        *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+== atc_app_user (may call the package, but cannot fake the date or touch tables) ==
+Connected.
+BEGIN ineza_admin.pkg_dml_guard.set_test_date(DATE '2026-12-19'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'INEZA_ADMIN.PKG_DML_GUARD' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+INSERT INTO ineza_admin.runway_slots (request_id, runway_id, slot_start, slot_end) VALUES (1, 1, SYSDATE, SYSDATE + 1/1440)
+                        *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+
+Rollback complete.
+
+USER is "ATC_APP_USER"

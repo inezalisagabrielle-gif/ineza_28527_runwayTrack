@@ -1,13 +1,16 @@
-CASCADE  : flight 1 deleted; its slot requests 1 -> 0  (children deleted)                                                                                                                               
-SET NULL : aircraft 572 deleted; flights pointing to it 21 -> 0  (flights kept, aircraft_id now NULL)                                                                                                   
-SET NULL : user ops_b6 deleted; 742 requests kept, requests with NULL requester now 742                                                                                                                 
-NO ACTION: delete of airline AA rejected -> ORA-02292: integrity constraint (INEZA_ADMIN.FK_FLIGHT_SCHEDULES_AIRLINES) violated - child record found                                                    
-All demo changes rolled back.                                                                                                                                                                           
+CASCADE  : flight 1 deleted; its slot requests 1 -> 0  (children deleted)
+SET NULL : aircraft 572 deleted; flights pointing to it 21 -> 0  (flights kept, aircraft_id now NULL)
+SET NULL : user ops_b6 deleted; 742 requests kept, requests with NULL requester now 742
+NO ACTION: delete of airline AA rejected -> ORA-02292: integrity constraint (INEZA_ADMIN.FK_FLIGHT_SCHEDULES_AIRLINES) violated - child record found
+All demo changes rolled back.
+
 
 PL/SQL procedure successfully completed.
 
 
-FLIGHTS_AFTER_ROLLBACK                                                                                                                                                                                  
-----------------------                                                                                                                                                                                  
-                  2206                                                                                                                                                                                  
+FLIGHTS_AFTER_ROLLBACK
+----------------------
+                  2206
+
+1 row selected.
 

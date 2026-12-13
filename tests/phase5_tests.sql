@@ -52,7 +52,15 @@ BEGIN
   EXCEPTION WHEN OTHERS THEN rec('fn_calculate_wake_buffer','INVALID','category X','ORA-20105',err); END;
 
   -- fn_check_slot_conflict (uses an existing slot)
-  SELECT runway_id, slot_start INTO v_rw, v_time FROM runway_slots WHERE ROWNUM = 1 AND slot_status = 'ACTIVE';
+  -- first active slot whose previous minute is free, so the EDGE case below is always valid
+  SELECT runway_id, slot_start INTO v_rw, v_time FROM (
+    SELECT s.runway_id, s.slot_start FROM runway_slots s
+     WHERE s.slot_status = 'ACTIVE'
+       AND NOT EXISTS (SELECT 1 FROM runway_slots q
+                        WHERE q.runway_id = s.runway_id AND q.slot_status = 'ACTIVE'
+                          AND q.slot_start < s.slot_start AND q.slot_end > s.slot_start - 1/1440)
+     ORDER BY s.slot_id)
+   WHERE ROWNUM = 1;
   rec('fn_check_slot_conflict', 'NORMAL', 'same minute as an active slot', 'Y', fn_check_slot_conflict(v_rw, v_time, v_time + 1/1440));
   rec('fn_check_slot_conflict', 'EDGE', 'window ends exactly when slot starts', 'N', fn_check_slot_conflict(v_rw, v_time - 1/1440, v_time));
   BEGIN v_txt := fn_check_slot_conflict(v_rw, v_time, v_time - 1/1440); rec('fn_check_slot_conflict','INVALID','end before start','ORA-20105',v_txt);
