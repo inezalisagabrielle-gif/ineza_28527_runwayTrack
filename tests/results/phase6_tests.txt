@@ -1,0 +1,66 @@
+
+PDB                                                                                                                                                                                                                         
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+USER                                                                                                                             REAL_NOW                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------- -----------------------------                                                              
+INEZA_28527_RUNWAY_DB                                                                                                                                                                                                       
+INEZA_ADMIN                                                                                                                      2026-12-13 11:47 Sun                                                                       
+                                                                                                                                                                                                                            
+
+Elapsed: 00:00:00.00
+PASS INSERT on a weekday (Monday)                Mon 14-Dec-2026  DENIED ORA-20200: INSERT on AIRLINES denied for INEZA_ADMIN: changes are not allowed on a weekday (Monday 14 Dec 2026). Try again on a weekend that is not
+a holiday.                                                                                                                                                                                                                  
+PASS UPDATE on a weekday (Wednesday)             Wed 16-Dec-2026  DENIED ORA-20200: UPDATE on RUNWAYS denied for INEZA_ADMIN: changes are not allowed on a weekday (Wednesday 16 Dec 2026). Try again on a weekend that is  
+not a holiday.                                                                                                                                                                                                              
+PASS DELETE on a weekday (Friday)                Fri 18-Dec-2026  DENIED ORA-20200: DELETE on GATE_ASSIGNMENTS denied for INEZA_ADMIN: changes are not allowed on a weekday (Friday 18 Dec 2026). Try again on a weekend    
+that is not a holiday.                                                                                                                                                                                                      
+PASS UPDATE slots (compound) on weekday          Tue 15-Dec-2026  DENIED ORA-20200: UPDATE on RUNWAY_SLOTS denied for INEZA_ADMIN: changes are not allowed on a weekday (Tuesday 15 Dec 2026). Try again on a weekend that  
+is not a holiday.                                                                                                                                                                                                           
+PASS INSERT on a weekend (Saturday)              Sat 19-Dec-2026  ALLOWED (1 rows)                                                                                                                                          
+PASS UPDATE slots (compound) on weekend          Sun 20-Dec-2026  ALLOWED (3 rows)                                                                                                                                          
+PASS INSERT on a holiday (Sat Boxing Day)        Sat 26-Dec-2026  DENIED ORA-20200: INSERT on AIRLINES denied for INEZA_ADMIN: changes are not allowed on a public holiday: Boxing Day (26 Dec 2026). Try again on a weekend
+that is not a holiday.                                                                                                                                                                                                      
+PASS INSERT on a holiday (Sat 2 Jan, year end)   Sat 02-Jan-2027  DENIED ORA-20200: INSERT on AIRLINES denied for INEZA_ADMIN: changes are not allowed on a public holiday: Day after New Year (02 Jan 2027). Try again on a
+weekend that is not a holiday.                                                                                                                                                                                              
+Restriction function on real date: allowed (weekend, no holiday)                                                                                                                                                            
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.18
+Every attempt above is in the audit log, with the user's name:
+
+  AUDIT_ID DB_USER      AT_TIME  RULE_DAY                     TABLE_NAME       OPERATION  RESULT     ROWS_AFFECTED MESSAGE                                                                                                  
+---------- ------------ -------- ---------------------------- ---------------- ---------- ---------- ------------- -----------------------------------------------------------------------------------------------          
+         8 INEZA_ADMIN  11:47:22 Sat 02-Jan                   AIRLINES         INSERT     DENIED                 0 INSERT on AIRLINES denied for INEZA_ADMIN: changes are not allowed on a public holiday: Day              
+                                                                                                                   after New Year (02 Jan 2027). Try again on a weekend that is not a holiday.                              
+                                                                                                                                                                                                                            
+         7 INEZA_ADMIN  11:47:22 Sat 26-Dec                   AIRLINES         INSERT     DENIED                 0 INSERT on AIRLINES denied for INEZA_ADMIN: changes are not allowed on a public holiday: Boxing           
+                                                                                                                   Day (26 Dec 2026). Try again on a weekend that is not a holiday.                                         
+                                                                                                                                                                                                                            
+         6 INEZA_ADMIN  11:47:22 Sun 20-Dec                   RUNWAY_SLOTS     UPDATE     ALLOWED                3 Rule check passed                                                                                        
+         5 INEZA_ADMIN  11:47:22 Sat 19-Dec                   AIRLINES         INSERT     ALLOWED                  Rule check passed                                                                                        
+         4 INEZA_ADMIN  11:47:22 Tue 15-Dec                   RUNWAY_SLOTS     UPDATE     DENIED                 0 UPDATE on RUNWAY_SLOTS denied for INEZA_ADMIN: changes are not allowed on a weekday (Tuesday 15          
+                                                                                                                   Dec 2026). Try again on a weekend that is not a holiday.                                                 
+                                                                                                                                                                                                                            
+         3 INEZA_ADMIN  11:47:22 Fri 18-Dec                   GATE_ASSIGNMENTS DELETE     DENIED                 0 DELETE on GATE_ASSIGNMENTS denied for INEZA_ADMIN: changes are not allowed on a weekday (Friday          
+                                                                                                                   18 Dec 2026). Try again on a weekend that is not a holiday.                                              
+                                                                                                                                                                                                                            
+         2 INEZA_ADMIN  11:47:22 Wed 16-Dec                   RUNWAYS          UPDATE     DENIED                 0 UPDATE on RUNWAYS denied for INEZA_ADMIN: changes are not allowed on a weekday (Wednesday 16             
+                                                                                                                   Dec 2026). Try again on a weekend that is not a holiday.                                                 
+                                                                                                                                                                                                                            
+         1 INEZA_ADMIN  11:47:22 Mon 14-Dec                   AIRLINES         INSERT     DENIED                 0 INSERT on AIRLINES denied for INEZA_ADMIN: changes are not allowed on a weekday (Monday 14 Dec           
+                                                                                                                   2026). Try again on a weekend that is not a holiday.                                                     
+                                                                                                                                                                                                                            
+
+8 rows selected.
+
+Elapsed: 00:00:00.01
+SQL injection: unsafe concatenation vs bind variables
+Input: B6' OR '1'='1                                                                                                                                                                                                        
+Unsafe concatenation returned 2206 rows (ALL flights leaked)                                                                                                                                                                
+PASS fn_search_flights with bind variable returned 0 rows (attack failed)                                                                                                                                                   
+PASS injected ORDER BY rejected: ORA-20105: Sort column not allowed: flight_number; DROP TABLE airlines                                                                                                                     
+
+PL/SQL procedure successfully completed.
+
+Elapsed: 00:00:00.02

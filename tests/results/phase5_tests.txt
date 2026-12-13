@@ -1,0 +1,65 @@
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+PL/SQL procedure successfully completed.
+
+
+   TEST_NO OBJECT                   CASE_TYP DESCRIPTION                            EXPECTED   ACTUAL                                                                 RESU                                                  
+---------- ------------------------ -------- -------------------------------------- ---------- ---------------------------------------------------------------------- ----                                                  
+        35 fn_get_wake_category     NORMAL   heavy aircraft flight                  H          H                                                                      PASS                                                  
+        36 fn_get_wake_category     EDGE     unknown aircraft -> default            M          M                                                                      PASS                                                  
+        37 fn_get_wake_category     INVALID  missing flight                         ORA-20104  ORA-20104 ORA-20104: Flight -1 does not exist.                         PASS                                                  
+        38 fn_calculate_wake_buffer NORMAL   H leader -> L follower                 3          3                                                                      PASS                                                  
+        39 fn_calculate_wake_buffer EDGE     same category M -> M (minimum)         1          1                                                                      PASS                                                  
+        40 fn_calculate_wake_buffer INVALID  category X                             ORA-20105  ORA-20105 ORA-20105: Wake category must be H, M or L (got "X" -> "M"). PASS                                                  
+        41 fn_check_slot_conflict   NORMAL   same minute as an active slot          Y          Y                                                                      PASS                                                  
+        42 fn_check_slot_conflict   EDGE     window ends exactly when slot starts   N          N                                                                      PASS                                                  
+        43 fn_check_slot_conflict   INVALID  end before start                       ORA-20105  ORA-20105 ORA-20105: Runway and a time window with end after start are PASS                                                  
+        44 fn_is_runway_suitable    NORMAL   M aircraft on long open runway         Y          Y                                                                      PASS                                                  
+        45 fn_is_runway_suitable    EDGE     H aircraft on 2560 m runway (max M)    N          N                                                                      PASS                                                  
+        46 fn_is_runway_suitable    INVALID  missing runway                         ORA-20104  ORA-20104 ORA-20104: Runway -1 does not exist.                         PASS                                                  
+        47 sp_register_flight       NORMAL   new flight B6 9999                     OK         OK id 2210                                                             PASS                                                  
+        48 sp_register_flight       EDGE     same flight twice                      ORA-20105  ORA-20105 ORA-20105: Flight B69999 is already registered at that time. PASS                                                  
+        49 sp_register_flight       INVALID  unknown airline ZZ                     ORA-20104  ORA-20104 ORA-20104: Airline ZZ does not exist.                        PASS                                                  
+        50 pkg.submit_request       NORMAL   request for new flight                 OK         OK id 1831                                                             PASS                                                  
+        51 pkg.submit_request       INVALID  second open request                    ORA-20105  ORA-20105 ORA-20105: Flight 2210 already has an open or approved slot  PASS                                                  
+        52 pkg.assign_slot          NORMAL   free time -> approved                  APPROVED   APPROVED                                                               PASS                                                  
+        53 pkg.assign_slot          INVALID  allocate an approved request again     ORA-20105  ORA-20105 ORA-20105: Request 1831 is APPROVED and cannot be allocated. PASS                                                  
+        54 sp_propose_slot_time     NORMAL   L behind slot at 10:00 moves forward   MOVED      MOVED 2 min to 10:02                                                   PASS                                                  
+        55 sp_propose_slot_time     EDGE     max shift 0 at busy hour               NONE       NONE (no move allowed)                                                 PASS                                                  
+        56 sp_propose_slot_time     INVALID  heavy on short runway                  ORA-20103  ORA-20103 ORA-20103: Runway 2 is not open or too short for a H aircraf PASS                                                  
+        57 trg_runway_slots_rules   INVALID  double booking by direct INSERT        ORA-20101  ORA-20101 ORA-20101: Double booking: runway 1 is already booked at 201 PASS                                                  
+        58 pkg.assign_slot          INVALID  override by airline officer            ORA-20105  ORA-20105 ORA-20105: Only an air traffic controller may override.      PASS                                                  
+        59 pkg.assign_slot          EDGE     ATC override 1 min behind other aircra APPROVED   APPROVED                                                               PASS                                                  
+                                             ft                                                                                                                                                                             
+                                                                                                                                                                                                                            
+        60 pkg.assign_gate          NORMAL   system picks a gate                    OK         OK gate 13                                                             PASS                                                  
+        61 pkg.assign_gate          EDGE     same gate, same window again           ORA-20107  ORA-20107 ORA-20107: No free gate large enough (size L) between 09:15  PASS                                                  
+        62 pkg.cancel_slot          NORMAL   logical delete of request              CANCELLED  CANCELLED                                                              PASS                                                  
+        63 pkg.cancel_slot          INVALID  cancel twice                           ORA-20104  ORA-20104 ORA-20104: Request 1832 does not exist or is already cancell PASS                                                  
+        64 sp_set_runway_status     NORMAL   close 04R/22L from 7 Jul 20:00         OPEN       OPEN -> MAINTENANCE, released 0                                        PASS                                                  
+        65 sp_set_runway_status     INVALID  status BROKEN                          ORA-20105  ORA-20105 ORA-20105: Runway status must be OPEN, CLOSED or MAINTENANCE PASS                                                  
+        66 sp_update_flight_status  INVALID  status LOST                            ORA-20105  ORA-20105 ORA-20105: Status "LOST" is not allowed.                     PASS                                                  
+        67 transaction              EDGE     failed update left data unchanged      UNCHANGED  UNCHANGED (1 approved request)                                         PASS                                                  
+        68 sp_update_flight_status  NORMAL   cancel flight cascades to request      CANCELLED  CANCELLED                                                              PASS                                                  
+
+34 rows selected.
+
+
+RESU   COUNT(*)                                                                                                                                                                                                             
+---- ----------                                                                                                                                                                                                             
+PASS         34                                                                                                                                                                                                             
+
+
+PDB                                                                                                                                                                                                                         
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_AT                                                                                                                                                                                                                      
+----------------                                                                                                                                                                                                            
+INEZA_28527_RUNWAY_DB                                                                                                                                                                                                       
+2026-12-13 11:48                                                                                                                                                                                                            
+                                                                                                                                                                                                                            
+

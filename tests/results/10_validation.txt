@@ -1,0 +1,46 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+RUN_AT                                                                                                                                                                                                  
+----------------                                                                                                                                                                                        
+INEZA_28527_RUNWAY_DB                                                                                                                                                                                   
+2026-12-13 11:47                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+1) Row counts: staging vs 3NF tables
+
+ENTITY                STAGING_ROWS TABLE_ROWS EXPLANATION                                                                                                                                               
+--------------------- ------------ ---------- ------------------------------------------------------------------                                                                                        
+airlines                        16         16 all loaded                                                                                                                                                
+airports                      1462       1462 1458 raw + 4 added destinations                                                                                                                           
+aircraft                      3322       3322 all loaded                                                                                                                                                
+aircraft types                 135        135 one row per manufacturer+model                                                                                                                            
+flights (JFK 1-7 Jul)         2206       2206 subset chosen for the model airport                                                                                                                       
+slot requests                 1828       1828 one per non-cancelled flight 1-6 Jul (7 Jul kept for the app demo)                                                                                        
+
+6 rows selected.
+
+2) Orphan checks (every count must be 0)
+
+CHK                             ORPHANS                                                                                                                                                                 
+---------------------------- ----------                                                                                                                                                                 
+flight without airline                0                                                                                                                                                                 
+flight with unknown aircraft          0                                                                                                                                                                 
+flight without destination            0                                                                                                                                                                 
+aircraft without type                 0                                                                                                                                                                 
+request without flight                0                                                                                                                                                                 
+slot without request                  0                                                                                                                                                                 
+gate assignment without gate          0                                                                                                                                                                 
+
+7 rows selected.
+
+3) Constraints that are NOT enabled+validated (must return no rows)
+
+no rows selected
+
+4) Flights whose tail number was unknown (aircraft_id NULL, defaults to MEDIUM wake)
+
+FLIGHTS_WITHOUT_AIRCRAFT                                                                                                                                                                                
+------------------------                                                                                                                                                                                
+                     335                                                                                                                                                                                
+

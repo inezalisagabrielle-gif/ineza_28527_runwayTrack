@@ -1,0 +1,214 @@
+
+PDB                                                                                                                                                                                                     
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+USER                                                                                                                             RUN_AT                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- ----------------                                                       
+INEZA_28527_RUNWAY_DB                                                                                                                                                                                   
+INEZA_ADMIN                                                                                                                      2026-12-13 11:46                                                       
+                                                                                                                                                                                                        
+
+PASS  PRIMARY KEY duplicate             ORA-00001: unique constraint (INEZA_ADMIN.PK_AIRLINES) violated                                                                                                 
+PASS  UNIQUE carrier code               ORA-00001: unique constraint (INEZA_ADMIN.UQ_AIRLINES_CARRIER_CODE) violated                                                                                    
+PASS  UNIQUE composite (runway code)    ORA-00001: unique constraint (INEZA_ADMIN.UQ_RUNWAYS_CODE) violated                                                                                             
+PASS  UNIQUE function-based (name case) ORA-00001: unique constraint (INEZA_ADMIN.IDX_AIRLINES_UPPER_NAME) violated                                                                                     
+PASS  NOT NULL airline name             ORA-01400: cannot insert NULL into ("INEZA_ADMIN"."AIRLINES"."AIRLINE_NAME")                                                                                    
+PASS  FOREIGN KEY missing parent        ORA-02291: integrity constraint (INEZA_ADMIN.FK_AIRCRAFT_AIRCRAFT_TYPES) violated - parent key not found                                                        
+PASS  FOREIGN KEY delete parent (NO ACT)ORA-02292: integrity constraint (INEZA_ADMIN.FK_FLIGHT_SCHEDULES_AIRLINES) violated - child record found                                                        
+PASS  CHECK runway status               ORA-02290: check constraint (INEZA_ADMIN.CK_RUNWAYS_RUNWAY_STATUS) violated                                                                                     
+PASS  CHECK wake category               ORA-02290: check constraint (INEZA_ADMIN.CK_AIRCRAFT_TYPES_WAKE_CATEGORY) violated                                                                              
+PASS  CHECK slot end after start        ORA-02290: check constraint (INEZA_ADMIN.CK_RUNWAY_SLOTS_TIMES) violated                                                                                        
+PASS  CHECK rejected needs reason       ORA-02290: check constraint (INEZA_ADMIN.CK_SLOT_REQUESTS_REASON) violated                                                                                      
+PASS  CHECK origin <> destination       ORA-02290: check constraint (INEZA_ADMIN.CK_FLIGHT_SCHEDULES_AIRPORTS) violated                                                                                 
+PASS  CHECK override needs approver     ORA-02290: check constraint (INEZA_ADMIN.CK_RUNWAY_SLOTS_APPROVER) violated                                                                                     
+PASS  VIEW WITH CHECK OPTION            ORA-01402: view WITH CHECK OPTION where-clause violation                                                                                                        
+PASS  VIEW WITH READ ONLY               ORA-42399: cannot perform a DML operation on a read-only view                                                                                                   
+---- 15 passed, 0 failed                                                                                                                                                                                
+
+PL/SQL procedure successfully completed.
+
+DEFAULT values are applied when a column is left out:
+
+1 row created.
+
+
+CAR D                                                                                                                                                                                                   
+--- -                                                                                                                                                                                                   
+QQ  Y                                                                                                                                                                                                   
+
+
+Rollback complete.
+
+Status of every constraint (all must be ENABLED / VALIDATED):
+
+C STATUS   VALIDATED     CONSTRAINTS                                                                                                                                                                    
+- -------- ------------- -----------                                                                                                                                                                    
+C ENABLED  VALIDATED             110                                                                                                                                                                    
+O ENABLED  NOT VALIDATED           1                                                                                                                                                                    
+P ENABLED  VALIDATED              15                                                                                                                                                                    
+R ENABLED  VALIDATED              18                                                                                                                                                                    
+U ENABLED  VALIDATED              11                                                                                                                                                                    
+V ENABLED  NOT VALIDATED           1                                                                                                                                                                    
+
+6 rows selected.
+
+
+CONSTRAINT_NAME                            C TABLE_NAME               STATUS   VALIDATED                                                                                                                
+------------------------------------------ - ------------------------ -------- -------------                                                                                                            
+CK_AIRCRAFT_YEAR_BUILT                     C AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_AIRCRAFT_ID                    C AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_AIRCRAFT_TYPE_ID               C AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_TAIL_NUMBER                    C AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+PK_AIRCRAFT                                P AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+FK_AIRCRAFT_AIRCRAFT_TYPES                 R AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+UQ_AIRCRAFT_TAIL_NUMBER                    U AIRCRAFT                 ENABLED  VALIDATED                                                                                                                
+CK_AIRCRAFT_TYPES_ENGINE_COUNT             C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+CK_AIRCRAFT_TYPES_SEAT_COUNT               C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+CK_AIRCRAFT_TYPES_SIZE_CATEGORY            C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+CK_AIRCRAFT_TYPES_WAKE_CATEGORY            C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_TYPES_AIRCRAFT_TYPE_ID         C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_TYPES_MANUFACTURER_ID          C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_TYPES_MODEL_CODE               C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_TYPES_SIZE_CATEGORY            C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+NN_AIRCRAFT_TYPES_WAKE_CATEGORY            C AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+PK_AIRCRAFT_TYPES                          P AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+FK_AIRCRAFT_TYPES_MANUFACTURERS            R AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+UQ_AIRCRAFT_TYPES_MODEL                    U AIRCRAFT_TYPES           ENABLED  VALIDATED                                                                                                                
+CK_AIRLINES_CARRIER_CODE                   C AIRLINES                 ENABLED  VALIDATED                                                                                                                
+CK_AIRLINES_IS_ACTIVE                      C AIRLINES                 ENABLED  VALIDATED                                                                                                                
+NN_AIRLINES_AIRLINE_ID                     C AIRLINES                 ENABLED  VALIDATED                                                                                                                
+NN_AIRLINES_AIRLINE_NAME                   C AIRLINES                 ENABLED  VALIDATED                                                                                                                
+NN_AIRLINES_CARRIER_CODE                   C AIRLINES                 ENABLED  VALIDATED                                                                                                                
+NN_AIRLINES_IS_ACTIVE                      C AIRLINES                 ENABLED  VALIDATED                                                                                                                
+PK_AIRLINES                                P AIRLINES                 ENABLED  VALIDATED                                                                                                                
+UQ_AIRLINES_CARRIER_CODE                   U AIRLINES                 ENABLED  VALIDATED                                                                                                                
+CK_AIRPORTS_DST_FLAG                       C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+CK_AIRPORTS_LATITUDE                       C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+CK_AIRPORTS_LONGITUDE                      C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+NN_AIRPORTS_AIRPORT_ID                     C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+NN_AIRPORTS_AIRPORT_NAME                   C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+NN_AIRPORTS_DST_FLAG                       C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+NN_AIRPORTS_FAA_CODE                       C AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+PK_AIRPORTS                                P AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+UQ_AIRPORTS_FAA_CODE                       U AIRPORTS                 ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_AIRPORTS               C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_ARRIVAL                C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_CANCEL                 C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_DISTANCE               C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_NUMBER                 C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_OPERATION              C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_FLIGHT_SCHEDULES_STATUS                 C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_AIRLINE_ID             C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_DEST_AIRPORT_ID        C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_DISTANCE_MI            C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_FLIGHT_ID              C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_FLIGHT_NUMBER          C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_FLIGHT_STATUS          C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_OPERATION_TYPE         C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_ORIGIN_AIRPORT_ID      C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+NN_FLIGHT_SCHEDULES_SCHED_DEP_TIME         C FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+PK_FLIGHT_SCHEDULES                        P FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+FK_FLIGHT_SCHEDULES_AIRCRAFT               R FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+FK_FLIGHT_SCHEDULES_AIRLINES               R FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+FK_FLIGHT_SCHEDULES_DEST                   R FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+FK_FLIGHT_SCHEDULES_ORIGIN                 R FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+UQ_FLIGHT_SCHEDULES_FLIGHT                 U FLIGHT_SCHEDULES         ENABLED  VALIDATED                                                                                                                
+CK_GATES_GATE_STATUS                       C GATES                    ENABLED  VALIDATED                                                                                                                
+CK_GATES_MAX_SIZE                          C GATES                    ENABLED  VALIDATED                                                                                                                
+NN_GATES_AIRPORT_ID                        C GATES                    ENABLED  VALIDATED                                                                                                                
+NN_GATES_GATE_CODE                         C GATES                    ENABLED  VALIDATED                                                                                                                
+NN_GATES_GATE_ID                           C GATES                    ENABLED  VALIDATED                                                                                                                
+NN_GATES_GATE_STATUS                       C GATES                    ENABLED  VALIDATED                                                                                                                
+NN_GATES_MAX_SIZE_CATEGORY                 C GATES                    ENABLED  VALIDATED                                                                                                                
+NN_GATES_TERMINAL                          C GATES                    ENABLED  VALIDATED                                                                                                                
+PK_GATES                                   P GATES                    ENABLED  VALIDATED                                                                                                                
+FK_GATES_AIRPORTS                          R GATES                    ENABLED  VALIDATED                                                                                                                
+UQ_GATES_CODE                              U GATES                    ENABLED  VALIDATED                                                                                                                
+CK_GATE_ASSIGNMENTS_STATUS                 C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+CK_GATE_ASSIGNMENTS_TIMES                  C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_GATE_ASSIGNMENTS_ASSIGNED_FROM          C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_GATE_ASSIGNMENTS_ASSIGNED_TO            C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_GATE_ASSIGNMENTS_ASSIGNMENT_ID          C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_GATE_ASSIGNMENTS_ASSIGNMENT_STATUS      C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_GATE_ASSIGNMENTS_FLIGHT_ID              C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_GATE_ASSIGNMENTS_GATE_ID                C GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+PK_GATE_ASSIGNMENTS                        P GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+FK_GATE_ASSIGNMENTS_FLIGHT_SCHEDULES       R GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+FK_GATE_ASSIGNMENTS_GATES                  R GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+FK_GATE_ASSIGNMENTS_SYSTEM_USERS           R GATE_ASSIGNMENTS         ENABLED  VALIDATED                                                                                                                
+NN_MANUFACTURERS_MANUFACTURER_ID           C MANUFACTURERS            ENABLED  VALIDATED                                                                                                                
+NN_MANUFACTURERS_MANUFACTURER_NAME         C MANUFACTURERS            ENABLED  VALIDATED                                                                                                                
+PK_MANUFACTURERS                           P MANUFACTURERS            ENABLED  VALIDATED                                                                                                                
+UQ_MANUFACTURERS_NAME                      U MANUFACTURERS            ENABLED  VALIDATED                                                                                                                
+CK_RUNWAYS_LENGTH_M                        C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+CK_RUNWAYS_MAX_WAKE                        C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+CK_RUNWAYS_RUNWAY_STATUS                   C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+NN_RUNWAYS_AIRPORT_ID                      C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+NN_RUNWAYS_LENGTH_M                        C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+NN_RUNWAYS_MAX_WAKE_CATEGORY               C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+NN_RUNWAYS_RUNWAY_CODE                     C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+NN_RUNWAYS_RUNWAY_ID                       C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+NN_RUNWAYS_RUNWAY_STATUS                   C RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+PK_RUNWAYS                                 P RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+FK_RUNWAYS_AIRPORTS                        R RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+UQ_RUNWAYS_CODE                            U RUNWAYS                  ENABLED  VALIDATED                                                                                                                
+CK_RUNWAY_SLOTS_APPROVER                   C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+CK_RUNWAY_SLOTS_OVERRIDE                   C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+CK_RUNWAY_SLOTS_STATUS                     C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+CK_RUNWAY_SLOTS_TIMES                      C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_OVERRIDE_FLAG              C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_REQUEST_ID                 C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_RUNWAY_ID                  C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_SLOT_END                   C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_SLOT_ID                    C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_SLOT_START                 C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+NN_RUNWAY_SLOTS_SLOT_STATUS                C RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+PK_RUNWAY_SLOTS                            P RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+FK_RUNWAY_SLOTS_RUNWAYS                    R RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+FK_RUNWAY_SLOTS_SLOT_REQUESTS              R RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+FK_RUNWAY_SLOTS_SYSTEM_USERS               R RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+UQ_RUNWAY_SLOTS_REQUEST                    U RUNWAY_SLOTS             ENABLED  VALIDATED                                                                                                                
+CK_SLOT_AUDIT_LOGS_EVENT                   C SLOT_AUDIT_LOGS          ENABLED  VALIDATED                                                                                                                
+NN_SLOT_AUDIT_LOGS_AUDIT_ID                C SLOT_AUDIT_LOGS          ENABLED  VALIDATED                                                                                                                
+NN_SLOT_AUDIT_LOGS_EVENT_TIME              C SLOT_AUDIT_LOGS          ENABLED  VALIDATED                                                                                                                
+NN_SLOT_AUDIT_LOGS_EVENT_TYPE              C SLOT_AUDIT_LOGS          ENABLED  VALIDATED                                                                                                                
+NN_SLOT_AUDIT_LOGS_PERFORMED_BY            C SLOT_AUDIT_LOGS          ENABLED  VALIDATED                                                                                                                
+PK_SLOT_AUDIT_LOGS                         P SLOT_AUDIT_LOGS          ENABLED  VALIDATED                                                                                                                
+CK_SLOT_REQUESTS_REASON                    C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+CK_SLOT_REQUESTS_STATUS                    C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+NN_SLOT_REQUESTS_CREATED_AT                C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+NN_SLOT_REQUESTS_FLIGHT_ID                 C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+NN_SLOT_REQUESTS_REQUESTED_TIME            C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+NN_SLOT_REQUESTS_REQUEST_ID                C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+NN_SLOT_REQUESTS_REQUEST_STATUS            C SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+PK_SLOT_REQUESTS                           P SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+FK_SLOT_REQUESTS_FLIGHT_SCHEDULES          R SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+FK_SLOT_REQUESTS_RUNWAYS                   R SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+FK_SLOT_REQUESTS_SYSTEM_USERS              R SLOT_REQUESTS            ENABLED  VALIDATED                                                                                                                
+CK_SYSTEM_USERS_AIRLINE                    C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+CK_SYSTEM_USERS_IS_ACTIVE                  C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+CK_SYSTEM_USERS_USER_ROLE                  C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+NN_SYSTEM_USERS_CREATED_AT                 C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+NN_SYSTEM_USERS_FULL_NAME                  C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+NN_SYSTEM_USERS_IS_ACTIVE                  C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+NN_SYSTEM_USERS_USERNAME                   C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+NN_SYSTEM_USERS_USER_ID                    C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+NN_SYSTEM_USERS_USER_ROLE                  C SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+PK_SYSTEM_USERS                            P SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+FK_SYSTEM_USERS_AIRLINES                   R SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+UQ_SYSTEM_USERS_USERNAME                   U SYSTEM_USERS             ENABLED  VALIDATED                                                                                                                
+RO_VW_AIRLINE_SLOT_BOARD                   O VW_AIRLINE_SLOT_BOARD    ENABLED  NOT VALIDATED                                                                                                            
+CK_VW_OPEN_RUNWAYS                         V VW_OPEN_RUNWAYS          ENABLED  NOT VALIDATED                                                                                                            
+CK_WAKE_RULES_FOLLOWER                     C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+CK_WAKE_RULES_LEADER                       C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+CK_WAKE_RULES_MINUTES                      C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+NN_WAKE_SEPARATION_RULES_FOLLOWER_CATEGORY C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+NN_WAKE_SEPARATION_RULES_LEADER_CATEGORY   C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+NN_WAKE_SEPARATION_RULES_MIN_SEPARATION_MI C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+N                                                                                                                                                                                                       
+                                                                                                                                                                                                        
+NN_WAKE_SEPARATION_RULES_RULE_ID           C WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+PK_WAKE_SEPARATION_RULES                   P WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+UQ_WAKE_RULES_PAIR                         U WAKE_SEPARATION_RULES    ENABLED  VALIDATED                                                                                                                
+
+153 rows selected.
+

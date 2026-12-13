@@ -1,0 +1,116 @@
+A1 RANK - Which airlines use the runway most each day? (who to involve first in peak-hour talks)
+
+DAY       CAR DEPARTURES RANK_IN_DAY                                                                                                                                                                    
+--------- --- ---------- -----------                                                                                                                                                                    
+01-JUL-13 B6         127           1                                                                                                                                                                    
+01-JUL-13 DL          63           2                                                                                                                                                                    
+01-JUL-13 AA          39           3                                                                                                                                                                    
+02-JUL-13 B6         129           1                                                                                                                                                                    
+02-JUL-13 DL          63           2                                                                                                                                                                    
+02-JUL-13 9E          42           3                                                                                                                                                                    
+03-JUL-13 B6         128           1                                                                                                                                                                    
+03-JUL-13 DL          65           2                                                                                                                                                                    
+03-JUL-13 9E          45           3                                                                                                                                                                    
+04-JUL-13 B6         125           1                                                                                                                                                                    
+04-JUL-13 DL          48           2                                                                                                                                                                    
+04-JUL-13 AA          36           3                                                                                                                                                                    
+05-JUL-13 B6         128           1                                                                                                                                                                    
+05-JUL-13 DL          55           2                                                                                                                                                                    
+05-JUL-13 9E          37           3                                                                                                                                                                    
+05-JUL-13 AA          37           3                                                                                                                                                                    
+06-JUL-13 B6         123           1                                                                                                                                                                    
+06-JUL-13 DL          59           2                                                                                                                                                                    
+06-JUL-13 9E          40           3                                                                                                                                                                    
+07-JUL-13 B6         128           1                                                                                                                                                                    
+07-JUL-13 DL          64           2                                                                                                                                                                    
+07-JUL-13 9E          44           3                                                                                                                                                                    
+
+22 rows selected.
+
+Elapsed: 00:00:00.02
+A2 LAG - How much time really separates consecutive departures on each runway? (tight pairs = risk)
+
+RUNWAY_COD FLIGHT                                      W SLOT_STAR P    GAP_MIN                                                                                                                         
+---------- ------------------------------------------- - --------- - ----------                                                                                                                         
+04L/22R    UA303                                       M 03-JUL-13 M          1                                                                                                                         
+04L/22R    B61403                                      M 03-JUL-13 M          1                                                                                                                         
+04L/22R    B6929                                       M 03-JUL-13 M          1                                                                                                                         
+04L/22R    B623                                        M 03-JUL-13 M          1                                                                                                                         
+04L/22R    DL1771                                      M 03-JUL-13 M          1                                                                                                                         
+04L/22R    DL2190                                      M 03-JUL-13 M          1                                                                                                                         
+13R/31L    B6901                                       M 03-JUL-13 M          1                                                                                                                         
+04R/22L    9E3507                                      M 03-JUL-13 M          1                                                                                                                         
+04L/22R    B6885                                       M 03-JUL-13 M          1                                                                                                                         
+04R/22L    AA655                                       M 03-JUL-13 M          1                                                                                                                         
+04L/22R    DL975                                       M 03-JUL-13 M          1                                                                                                                         
+04R/22L    DL1167                                      M 03-JUL-13 M          1                                                                                                                         
+04L/22R    9E3521                                      M 03-JUL-13 M          1                                                                                                                         
+04L/22R    B663                                        M 03-JUL-13 M          1                                                                                                                         
+04L/22R    B6116                                       M 03-JUL-13 M          1                                                                                                                         
+
+15 rows selected.
+
+Elapsed: 00:00:00.07
+A3 Running total - How does demand build up over 3 July? (when to open the extra runway)
+
+HO SLOTS_IN_HOUR RUNNING_TOTAL MOVING_AVG_3H                                                                                                                                                            
+-- ------------- ------------- -------------                                                                                                                                                            
+05             2             2             2                                                                                                                                                            
+06            19            21          10.5                                                                                                                                                            
+07            20            41          13.7                                                                                                                                                            
+08            30            71            23                                                                                                                                                            
+09            18            89          22.7                                                                                                                                                            
+10            15           104            21                                                                                                                                                            
+11            10           114          14.3                                                                                                                                                            
+12            15           129          13.3                                                                                                                                                            
+13            11           140            12                                                                                                                                                            
+14            27           167          17.7                                                                                                                                                            
+15            23           190          20.3                                                                                                                                                            
+16            22           212            24                                                                                                                                                            
+17            27           239            24                                                                                                                                                            
+18            19           258          22.7                                                                                                                                                            
+19            24           282          23.3                                                                                                                                                            
+20            18           300          20.3                                                                                                                                                            
+21            15           315            19                                                                                                                                                            
+22             7           322          13.3                                                                                                                                                            
+23             4           326           8.7                                                                                                                                                            
+
+19 rows selected.
+
+Elapsed: 00:00:00.01
+A4 LEAD - Which flights were pushed furthest from their requested time, and what follows them? (schedule changes to propose)
+
+FLIGHT                                      RUNWAY_COD SCHED_DEP SLOT_STAR SLOT_SHIFT_MIN NEXT_FLIGHT                                                                                                   
+------------------------------------------- ---------- --------- --------- -------------- -------------------------------------------                                                                   
+9E3507                                      04L/22R    01-JUL-13 01-JUL-13              2 9E3611                                                                                                        
+AA1751                                      04L/22R    06-JUL-13 06-JUL-13              2 B6581                                                                                                         
+DL2190                                      04L/22R    06-JUL-13 06-JUL-13              2 9E3611                                                                                                        
+AA1635                                      04L/22R    05-JUL-13 05-JUL-13              2 DL161                                                                                                         
+DL1164                                      04L/22R    04-JUL-13 04-JUL-13              2 DL161                                                                                                         
+AA1635                                      04L/22R    03-JUL-13 03-JUL-13              2 9E3325                                                                                                        
+B6885                                       04L/22R    03-JUL-13 03-JUL-13              2 9E3611                                                                                                        
+MQ3359                                      04L/22R    02-JUL-13 02-JUL-13              2 9E3325                                                                                                        
+DL1271                                      04L/22R    02-JUL-13 02-JUL-13              2 9E3611                                                                                                        
+DL127                                       04L/22R    01-JUL-13 01-JUL-13              2 DL161                                                                                                         
+
+10 rows selected.
+
+Elapsed: 00:00:00.05
+A5 NTILE + share - Which airlines are in the worst delay quartile? (who needs slot-adherence warnings)
+
+CAR AVG_DELAY_MIN DELAY_QUARTILE PCT_OF_TRAFFIC                                                                                                                                                         
+--- ------------- -------------- --------------                                                                                                                                                         
+VX           46.8              4            3.1                                                                                                                                                         
+EV           45.6              4            1.2                                                                                                                                                         
+9E           31.2              3           11.9                                                                                                                                                         
+B6           28.5              3           40.6                                                                                                                                                         
+DL           25.9              2           19.4                                                                                                                                                         
+MQ           15.5              2            5.7                                                                                                                                                         
+AA           12.9              2           12.2                                                                                                                                                         
+UA             10              1            3.2                                                                                                                                                         
+HA            8.3              1             .3                                                                                                                                                         
+US            7.6              1            2.4                                                                                                                                                         
+
+10 rows selected.
+
+Elapsed: 00:00:00.01

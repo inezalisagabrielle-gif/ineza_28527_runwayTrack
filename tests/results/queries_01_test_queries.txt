@@ -1,0 +1,125 @@
+Q1 (JOIN, 5 tables): first 10 departures on 3 July 2013 with airline, aircraft model and wake category
+
+SCHED FLIGHT                                      TAIL_NUMBE MODEL                                    W DEST FLIGHT_STATU                                                                               
+----- ------------------------------------------- ---------- ---------------------------------------- - ---- ------------                                                                               
+05:40 AA701                                                  UNKNOWN                                  M MIA  DEPARTED                                                                                   
+05:45 B6939                                       N547JB     A320-232                                 M BQN  DEPARTED                                                                                   
+06:00 EV5716                                      N825AS     CL-600-2B19                              M IAD  DEPARTED                                                                                   
+06:05 B6583                                       N505JB     A320-232                                 M MCO  DELAYED                                                                                    
+06:09 B6601                                       N662JB     A320-232                                 M FLL  DELAYED                                                                                    
+06:10 UA303                                       N557UA     757-222                                  M SFO  DEPARTED                                                                                   
+06:11 B61403                                      N565JB     A320-232                                 M SJU  DEPARTED                                                                                   
+06:15 US1125                                      N108UW     A320-214                                 M CLT  DEPARTED                                                                                   
+06:20 DL1743                                      N699DL     757-232                                  M ATL  DEPARTED                                                                                   
+06:30 B62802                                      N266JB     ERJ 190-100 IGW                          M BUF  DEPARTED                                                                                   
+
+10 rows selected.
+
+Q2 (GROUP BY + HAVING): busiest scheduled hours of the week (more than 20 departures)
+
+HO DEPARTURES AVG_PER_DAY                                                                                                                                                                               
+-- ---------- -----------                                                                                                                                                                               
+08        203          29                                                                                                                                                                               
+17        180        25.7                                                                                                                                                                               
+14        176        25.1                                                                                                                                                                               
+19        168          24                                                                                                                                                                               
+15        165        23.6                                                                                                                                                                               
+16        143        20.4                                                                                                                                                                               
+
+6 rows selected.
+
+Q3 (GROUP BY on joins): flights per wake category and manufacturer
+
+WAKE        MANUFACTURER                                                    FLIGHTS                                                                                                                     
+----------- ------------------------------------------------------------ ----------                                                                                                                     
+M           AIRBUS                                                              667                                                                                                                     
+M           EMBRAER                                                             389                                                                                                                     
+M           BOEING                                                              352                                                                                                                     
+M (default) UNKNOWN                                                             335                                                                                                                     
+M           BOMBARDIER INC                                                      259                                                                                                                     
+H           BOEING                                                              134                                                                                                                     
+M           CANADAIR                                                             24                                                                                                                     
+M           MCDONNELL DOUGLAS                                                    23                                                                                                                     
+H           AIRBUS                                                                7                                                                                                                     
+L           ROBINSON HELICOPTER CO                                                6                                                                                                                     
+M           DOUGLAS                                                               2                                                                                                                     
+L           PRIVATE BUILDER 01                                                    2                                                                                                                     
+L           CIRRUS DESIGN CORP                                                    2                                                                                                                     
+M           GULFSTREAM AEROSPACE                                                  2                                                                                                                     
+L           CESSNA                                                                1                                                                                                                     
+L           PRIVATE BUILDER 10                                                    1                                                                                                                     
+
+16 rows selected.
+
+Q4 (scalar + correlated subquery): airlines whose average delay is above the airport average
+
+CAR AIRLINE_NAME                                                                                         AVG_DELAY_MIN                                                                                  
+--- ---------------------------------------------------------------------------------------------------- -------------                                                                                  
+VX  Virgin America                                                                                                46.8                                                                                  
+EV  ExpressJet Airlines Inc.                                                                                      45.6                                                                                  
+9E  Endeavor Air Inc.                                                                                             31.2                                                                                  
+B6  JetBlue Airways                                                                                               28.5                                                                                  
+DL  Delta Air Lines Inc.                                                                                          25.9                                                                                  
+
+Q5 (IN / NOT EXISTS subqueries): heavy aircraft and minutes that have more than one heavy departure scheduled
+
+MINUTE_SLOT      HEAVY_DEPARTURES                                                                                                                                                                       
+---------------- ----------------                                                                                                                                                                       
+2013-07-01 10:30                2                                                                                                                                                                       
+2013-07-01 15:30                2                                                                                                                                                                       
+2013-07-02 10:30                2                                                                                                                                                                       
+2013-07-04 15:30                2                                                                                                                                                                       
+2013-07-06 10:30                2                                                                                                                                                                       
+2013-07-06 12:00                2                                                                                                                                                                       
+2013-07-07 07:00                2                                                                                                                                                                       
+2013-07-07 10:30                2                                                                                                                                                                       
+
+8 rows selected.
+
+Q6 (NOT EXISTS): gates that have never been assigned
+
+GATE_CODE  TERMINAL   M GATE_STATUS                                                                                                                                                                     
+---------- ---------- - ------------                                                                                                                                                                    
+T1-01      T1         S AVAILABLE                                                                                                                                                                       
+T1-02      T1         M AVAILABLE                                                                                                                                                                       
+T1-03      T1         S AVAILABLE                                                                                                                                                                       
+T1-04      T1         L AVAILABLE                                                                                                                                                                       
+T1-05      T1         S AVAILABLE                                                                                                                                                                       
+T1-06      T1         M AVAILABLE                                                                                                                                                                       
+T1-07      T1         S AVAILABLE                                                                                                                                                                       
+T1-08      T1         L AVAILABLE                                                                                                                                                                       
+T1-09      T1         S AVAILABLE                                                                                                                                                                       
+T1-10      T1         M AVAILABLE                                                                                                                                                                       
+
+10 rows selected.
+
+Q7-Q9: views
+
+FLIGHT_DA CAR AIRLINE_NAME                                                                                            FLIGHTS  CANCELLED AVG_DEP_DELAY_MIN MAX_DEP_DELAY_MIN                            
+--------- --- ---------------------------------------------------------------------------------------------------- ---------- ---------- ----------------- -----------------                            
+04-JUL-13 B6  JetBlue Airways                                                                                             125          1              11.7               185                            
+04-JUL-13 DL  Delta Air Lines Inc.                                                                                         48          0              11.4               163                            
+04-JUL-13 AA  American Airlines Inc.                                                                                       36          0               5.3               144                            
+04-JUL-13 9E  Endeavor Air Inc.                                                                                            30          0                 6                54                            
+04-JUL-13 MQ  Envoy Air                                                                                                    18          0               1.9                70                            
+04-JUL-13 VX  Virgin America                                                                                               10          0               4.6                31                            
+04-JUL-13 UA  United Air Lines Inc.                                                                                         9          0                -2                 6                            
+04-JUL-13 US  US Airways Inc.                                                                                               6          0               9.3                52                            
+04-JUL-13 EV  ExpressJet Airlines Inc.                                                                                      4          0              -4.2                15                            
+04-JUL-13 HA  Hawaiian Airlines Inc.                                                                                        1          0               -10               -10                            
+
+10 rows selected.
+
+
+ RUNWAY_ID AIRPORT_ID RUNWAY_COD   LENGTH_M M RUNWAY_STATU                                                                                                                                              
+---------- ---------- ---------- ---------- - ------------                                                                                                                                              
+         1        692 04L/22R          3682 H OPEN                                                                                                                                                      
+         2        692 04R/22L          2560 M OPEN                                                                                                                                                      
+         3        692 13R/31L          4423 H OPEN                                                                                                                                                      
+
+
+no rows selected
+
+
+no rows selected
+

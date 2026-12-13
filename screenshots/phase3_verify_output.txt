@@ -1,0 +1,56 @@
+
+Session altered.
+
+
+RUN_AT              CURRENT_PDB                                                                                                                                                                         
+------------------- ------------------------------                                                                                                                                                      
+2026-12-13 11:44:59 INEZA_28527_RUNWAY_DB                                                                                                                                                               
+
+1) The PDB exists and is open
+
+NAME                           OPEN_MODE  RES                                                                                                                                                           
+------------------------------ ---------- ---                                                                                                                                                           
+INEZA_28527_RUNWAY_DB          READ WRITE NO                                                                                                                                                            
+
+
+CON_NAME                       STATE                                                                                                                                                                    
+------------------------------ --------------                                                                                                                                                           
+INEZA_28527_RUNWAY_DB          OPEN                                                                                                                                                                     
+
+2) Admin user default and temporary tablespaces
+
+USERNAME             DEFAULT_TABLESPACE             TEMPORARY_TABLESPACE           ACCOUNT_STATUS                                                                                                       
+-------------------- ------------------------------ ------------------------------ --------------------------------                                                                                     
+INEZA_ADMIN          RUNWAY_DATA                    RUNWAY_TEMP                    OPEN                                                                                                                 
+
+
+TABLESPACE_NAME                QUOTA                                                                                                                                                                    
+------------------------------ ----------------------------------------                                                                                                                                 
+RUNWAY_IDX                     UNLIMITED                                                                                                                                                                
+RUNWAY_DATA                    UNLIMITED                                                                                                                                                                
+
+
+GRANTED_ROLE                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                        
+DBA                                                                                                                                                                                                     
+
+3) Tablespaces: size, autoextend, max size
+
+TABLESPACE_NAME FILE_NAME                                                       SIZE_MB AUT    NEXT_MB     MAX_MB                                                                                       
+--------------- ------------------------------------------------------------ ---------- --- ---------- ----------                                                                                       
+RUNWAY_DATA     C:\USERS\GABBY\DOWNLOADS\ORADATA\ORCL\INEZA_28527_RUNWAY_DB\        100 YES         10       1024                                                                                       
+                RUNWAY_DATA01.DBF                                                                                                                                                                       
+                                                                                                                                                                                                        
+RUNWAY_IDX      C:\USERS\GABBY\DOWNLOADS\ORADATA\ORCL\INEZA_28527_RUNWAY_DB\         50 YES         10        500                                                                                       
+                RUNWAY_IDX01.DBF                                                                                                                                                                        
+                                                                                                                                                                                                        
+RUNWAY_TEMP     C:\USERS\GABBY\DOWNLOADS\ORADATA\ORCL\INEZA_28527_RUNWAY_DB\         50 YES         10        500                                                                                       
+                RUNWAY_TEMP01.DBF                                                                                                                                                                       
+                                                                                                                                                                                                        
+
+4) Archive log mode of the database (CDB-wide)
+
+CDB_NAME  LOG_MODE                                                                                                                                                                                      
+--------- ------------                                                                                                                                                                                  
+ORCL      NOARCHIVELOG                                                                                                                                                                                  
+
