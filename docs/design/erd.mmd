@@ -1,0 +1,178 @@
+%% Kigali Smart Airport - Runway Slot Scheduling and Conflict Prevention System
+%% INEZA Lisa Gabrielle - 28527 - INSY 8311 (AUCA) - PDB ineza_28527_runway_db, schema ineza_admin
+%% ERD of the 14 3NF tables. Source of truth: database/ddl/01_create_tables.sql + 02_constraints.sql
+%% Relationship labels give the ON DELETE rule of the FK (CASCADE / SET NULL / NO ACTION).
+%% Crow's foot: || exactly one, |o zero or one, o{ zero or many.
+%% Types with a comma (e.g. NUMBER(9,6)) are written in the comment string because Mermaid
+%% does not allow commas in attribute types.
+erDiagram
+
+    AIRLINES {
+        NUMBER(10)    airline_id    PK
+        VARCHAR2(3)   carrier_code  UK "NOT NULL, CK upper/trim"
+        VARCHAR2(100) airline_name     "NOT NULL, unique UPPER(name) index"
+        CHAR(1)       is_active        "DEFAULT Y, CK Y/N"
+    }
+
+    AIRPORTS {
+        NUMBER(10)    airport_id    PK
+        VARCHAR2(4)   faa_code      UK "NOT NULL"
+        VARCHAR2(100) airport_name     "NOT NULL"
+        NUMBER        latitude         "NUMBER(9,6), CK -90..90"
+        NUMBER        longitude        "NUMBER(9,6), CK -180..180"
+        NUMBER(6)     altitude_ft
+        NUMBER        utc_offset       "NUMBER(4,1)"
+        CHAR(1)       dst_flag         "DEFAULT U, CK A/U/N"
+        VARCHAR2(40)  time_zone
+    }
+
+    MANUFACTURERS {
+        NUMBER(10)   manufacturer_id   PK
+        VARCHAR2(60) manufacturer_name UK "NOT NULL"
+    }
+
+    AIRCRAFT_TYPES {
+        NUMBER(10)   aircraft_type_id PK
+        NUMBER(10)   manufacturer_id  FK, UK "NOT NULL; UK with model_code"
+        VARCHAR2(40) model_code       UK    "NOT NULL"
+        VARCHAR2(40) aircraft_class
+        NUMBER(1)    engine_count           "CK 0..8"
+        VARCHAR2(20) engine_type
+        NUMBER(4)    seat_count             "CK 1..900"
+        NUMBER(4)    cruise_speed
+        CHAR(1)      wake_category          "DEFAULT M, CK H/M/L"
+        CHAR(1)      size_category          "DEFAULT M, CK S/M/L"
+    }
+
+    AIRCRAFT {
+        NUMBER(10)   aircraft_id      PK
+        VARCHAR2(10) tail_number      UK "NOT NULL"
+        NUMBER(10)   aircraft_type_id FK "NOT NULL"
+        NUMBER(4)    year_built          "CK 1900..2100"
+    }
+
+    RUNWAYS {
+        NUMBER(10)   runway_id         PK
+        NUMBER(10)   airport_id        FK, UK "NOT NULL; UK with runway_code"
+        VARCHAR2(10) runway_code       UK    "NOT NULL"
+        NUMBER(5)    length_m                "NOT NULL, CK 500..6000"
+        CHAR(1)      max_wake_category       "DEFAULT H, CK H/M/L"
+        VARCHAR2(12) runway_status           "DEFAULT OPEN, CK OPEN/CLOSED/MAINTENANCE"
+    }
+
+    GATES {
+        NUMBER(10)   gate_id           PK
+        NUMBER(10)   airport_id        FK, UK "NOT NULL; UK with gate_code"
+        VARCHAR2(10) gate_code         UK    "NOT NULL"
+        VARCHAR2(10) terminal                "NOT NULL"
+        CHAR(1)      max_size_category       "DEFAULT M, CK S/M/L"
+        VARCHAR2(12) gate_status             "DEFAULT AVAILABLE, CK AVAILABLE/CLOSED/MAINTENANCE"
+    }
+
+    SYSTEM_USERS {
+        NUMBER(10)    user_id    PK
+        VARCHAR2(30)  username   UK "NOT NULL"
+        VARCHAR2(100) full_name     "NOT NULL"
+        VARCHAR2(20)  user_role     "NOT NULL, CK AIRLINE_OFFICER/ATC/MANAGER/SYSTEM"
+        NUMBER(10)    airline_id FK "NULL; CK only officers have an airline"
+        CHAR(1)       is_active     "DEFAULT Y, CK Y/N"
+        TIMESTAMP     created_at    "DEFAULT SYSTIMESTAMP"
+    }
+
+    WAKE_SEPARATION_RULES {
+        NUMBER(10) rule_id            PK
+        CHAR(1)    leader_category    UK "NOT NULL, CK H/M/L; UK with follower"
+        CHAR(1)    follower_category  UK "NOT NULL, CK H/M/L"
+        NUMBER     min_separation_min    "NUMBER(3,1), NOT NULL, CK 0..10"
+    }
+
+    FLIGHT_SCHEDULES {
+        NUMBER(10)   flight_id         PK
+        NUMBER(10)   airline_id        FK, UK "NOT NULL; UK with flight_number, sched_dep_time"
+        NUMBER(5)    flight_number     UK    "NOT NULL, CK > 0"
+        NUMBER(10)   aircraft_id       FK    "NULL"
+        NUMBER(10)   origin_airport_id FK    "NOT NULL, CK origin <> dest"
+        NUMBER(10)   dest_airport_id   FK    "NOT NULL"
+        CHAR(3)      operation_type          "DEFAULT DEP, CK DEP/ARR"
+        DATE         sched_dep_time    UK    "NOT NULL"
+        DATE         actual_dep_time         "CK NULL if CANCELLED"
+        DATE         sched_arr_time          "CK > sched_dep_time"
+        DATE         actual_arr_time
+        NUMBER(4)    air_time_min
+        NUMBER(5)    distance_mi             "NOT NULL, CK > 0"
+        VARCHAR2(12) flight_status           "DEFAULT SCHEDULED, CK SCHEDULED/DEPARTED/DELAYED/CANCELLED"
+    }
+
+    SLOT_REQUESTS {
+        NUMBER(10)    request_id     PK
+        NUMBER(10)    flight_id      FK "NOT NULL"
+        NUMBER(10)    runway_id      FK "NULL"
+        NUMBER(10)    requested_by   FK "NULL"
+        DATE          requested_time    "NOT NULL"
+        VARCHAR2(12)  request_status    "DEFAULT PENDING, CK PENDING/FLAGGED/APPROVED/REJECTED/CANCELLED"
+        VARCHAR2(200) reject_reason     "CK required if REJECTED"
+        TIMESTAMP     created_at        "DEFAULT SYSTIMESTAMP"
+        TIMESTAMP     decided_at
+    }
+
+    RUNWAY_SLOTS {
+        NUMBER(10)   slot_id       PK
+        NUMBER(10)   request_id    FK, UK "NOT NULL; one slot per request"
+        NUMBER(10)   runway_id     FK    "NOT NULL"
+        DATE         slot_start          "NOT NULL"
+        DATE         slot_end            "NOT NULL, CK > slot_start"
+        CHAR(1)      override_flag       "DEFAULT N, CK Y/N"
+        NUMBER(10)   approved_by   FK    "NULL; CK required if override = Y"
+        VARCHAR2(12) slot_status         "DEFAULT ACTIVE, CK ACTIVE/CANCELLED"
+    }
+
+    GATE_ASSIGNMENTS {
+        NUMBER(10)   assignment_id     PK
+        NUMBER(10)   flight_id         FK "NOT NULL"
+        NUMBER(10)   gate_id           FK "NOT NULL"
+        DATE         assigned_from        "NOT NULL"
+        DATE         assigned_to          "NOT NULL, CK > assigned_from"
+        NUMBER(10)   assigned_by       FK "NULL"
+        VARCHAR2(12) assignment_status    "DEFAULT ACTIVE, CK ACTIVE/RELEASED/CANCELLED"
+    }
+
+    SLOT_AUDIT_LOGS {
+        NUMBER(12)    audit_id     PK
+        VARCHAR2(30)  event_type      "NOT NULL, CK 11 event types"
+        NUMBER(10)    request_id      "no FK by design"
+        NUMBER(10)    slot_id         "no FK by design"
+        NUMBER(10)    flight_id       "no FK by design"
+        NUMBER(10)    runway_id       "no FK by design"
+        VARCHAR2(128) performed_by    "DEFAULT SESSION_USER"
+        TIMESTAMP     event_time      "DEFAULT SYSTIMESTAMP"
+        VARCHAR2(400) details
+    }
+
+    %% ---- Reference hierarchy ----
+    MANUFACTURERS  ||--o{ AIRCRAFT_TYPES   : "makes (NO ACTION)"
+    AIRCRAFT_TYPES ||--o{ AIRCRAFT         : "classifies (NO ACTION)"
+    AIRPORTS       ||--o{ RUNWAYS          : "has (CASCADE)"
+    AIRPORTS       ||--o{ GATES            : "has (CASCADE)"
+    AIRLINES       |o--o{ SYSTEM_USERS     : "employs officer (SET NULL)"
+
+    %% ---- Flights ----
+    AIRLINES       ||--o{ FLIGHT_SCHEDULES : "operates (NO ACTION)"
+    AIRCRAFT       |o--o{ FLIGHT_SCHEDULES : "flies (SET NULL)"
+    AIRPORTS       ||--o{ FLIGHT_SCHEDULES : "origin of (NO ACTION)"
+    AIRPORTS       ||--o{ FLIGHT_SCHEDULES : "destination of (NO ACTION)"
+
+    %% ---- Slot process ----
+    FLIGHT_SCHEDULES ||--o{ SLOT_REQUESTS  : "needs (CASCADE)"
+    RUNWAYS          |o--o{ SLOT_REQUESTS  : "preferred in (SET NULL)"
+    SYSTEM_USERS     |o--o{ SLOT_REQUESTS  : "requests (SET NULL)"
+    SLOT_REQUESTS    ||--o| RUNWAY_SLOTS   : "granted as (CASCADE)"
+    RUNWAYS          ||--o{ RUNWAY_SLOTS   : "allocated (NO ACTION)"
+    SYSTEM_USERS     |o--o{ RUNWAY_SLOTS   : "approves (SET NULL)"
+
+    %% ---- Gates (resolves M:N flights <-> gates) ----
+    FLIGHT_SCHEDULES ||--o{ GATE_ASSIGNMENTS : "parks at (CASCADE)"
+    GATES            ||--o{ GATE_ASSIGNMENTS : "booked by (NO ACTION)"
+    SYSTEM_USERS     |o--o{ GATE_ASSIGNMENTS : "assigns (SET NULL)"
+
+    %% WAKE_SEPARATION_RULES: lookup by (leader, follower) wake category - no FK.
+    %% SLOT_AUDIT_LOGS: no FK on purpose - history must survive deletes.
