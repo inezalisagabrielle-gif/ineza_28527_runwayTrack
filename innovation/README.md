@@ -13,6 +13,7 @@ database itself.
 
 | Page | What you see / do | Database objects used |
 |---|---|---|
+| **Live dashboard** | Flights, late share, cancellations, active slots, flagged requests and denied changes, with day and airline filters. Re-reads the PDB every 30 seconds | `flight_schedules`, `slot_requests`, `vw_slot_timeline`, `runways`, `dml_audit_log` |
 | **Runway timeline** | Pick a day and runways. KPI tiles (slots, overrides, conflicts, average shift), a Gantt chart of slots per runway coloured by wake category (H/M/L, black outline = override), the slot table, and a daily runway summary | `vw_slot_timeline`, `vw_conflict_alerts`, `vw_daily_runway_summary`, `runways` |
 | **Slot request** | Choose the acting user (from `system_users`) and a flight with no active slot, then set the requested time. **Submit & allocate** calls `submit_request` and then `assign_slot`. ATC/manager users can re-run `assign_slot` on FLAGGED/PENDING requests with override or a max shift of up to 120 min. Any live request can be cancelled with `cancel_slot` | `pkg_runway_mgmt`, `flight_schedules`, `slot_requests`, `runway_slots` |
 | **Conflict alerts** | Flagged and rejected requests, filtered by date range, status and text | `vw_conflict_alerts` |
@@ -41,8 +42,11 @@ The settings are read from **environment variables first**, then from `.streamli
 | Variable | Default | Notes |
 |---|---|---|
 | `ORACLE_USER` | `ineza_admin` | schema owner |
-| `ORACLE_PASSWORD` | *(none)* | required, never hard-coded |
+| `ORACLE_PASSWORD` | *(none)* | never hard-coded; asked for on the sign-in screen if not set |
 | `ORACLE_DSN` | `localhost:1521/ineza_28527_runway_db` | `host:port/service_name` |
+
+If no password is configured, the app shows a sign-in screen. The password typed there is used only to
+connect and is not saved. To skip that screen, use one of these options.
 
 Option A, environment variables:
 

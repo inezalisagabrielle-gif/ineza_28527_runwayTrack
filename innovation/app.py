@@ -15,6 +15,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import dashboard
 import db
 
 st.set_page_config(page_title="Kigali Smart Airport - Runway Slots", page_icon=":airplane:", layout="wide")
@@ -38,6 +39,26 @@ def get_conn():
     conn = db.connect()
     st.session_state["conn"] = conn
     return conn
+
+
+def sign_in() -> None:
+    """Ask for the Oracle password when none is configured. It is never saved."""
+    s = db.get_settings()
+    with st.form("sign_in", width=460):
+        st.subheader("Sign in to Oracle")
+        user = st.text_input("User", s.user)
+        password = st.text_input("Password", type="password")
+        dsn = st.text_input("PDB address", s.dsn)
+        if st.form_submit_button("Connect", type="primary"):
+            if not password:
+                st.warning("Type your Oracle password first.")
+            else:
+                try:
+                    st.session_state["conn"] = db.connect(db.ConnSettings(user, password, dsn))
+                    st.rerun()
+                except db.oracledb.Error as exc:
+                    st.error(f"Could not connect. {db.describe_error(exc)[1]}")
+    st.caption("The password is used only to connect. It is not saved.")
 
 
 def safe_read(fn, *args, missing_msg: str | None = None, **kwargs) -> pd.DataFrame | None:
@@ -80,6 +101,10 @@ def range_picker(key: str) -> tuple[dt.date, dt.date]:
 st.title("Kigali Smart Airport")
 st.caption("Runway Slot Scheduling and Conflict Prevention System - INEZA Lisa Gabrielle (28527), INSY 8311 AUCA")
 
+if "conn" not in st.session_state and not db.get_settings().password:
+    sign_in()
+    st.stop()
+
 try:
     info = db.get_session_info(get_conn())
     st.success(f"Connected to PDB **{info['con_name'].iloc[0]}** as **{info['db_user'].iloc[0]}**", icon=":material/database:")
@@ -88,11 +113,14 @@ except Exception as exc:  # noqa: BLE001
     s = db.get_settings()
     st.info(f"User: `{s.user}` - DSN: `{s.dsn}` - set ORACLE_USER / ORACLE_PASSWORD / ORACLE_DSN "
             "as environment variables or in .streamlit/secrets.toml.")
+    if st.button("Sign in again"):
+        st.session_state.pop("conn", None)
+        st.rerun()
     st.stop()
 
 page = st.sidebar.radio(
     "Navigation",
-    ["Runway timeline", "Slot request", "Conflict alerts", "Audit & security"],
+    ["Live dashboard", "Runway timeline", "Slot request", "Conflict alerts", "Audit & security"],
 )
 st.sidebar.markdown("---")
 st.sidebar.caption("All writes go through `pkg_runway_mgmt` procedures. "
@@ -355,5 +383,5 @@ def page_audit() -> None:
         st.dataframe(hol, width="stretch", hide_index=True)
 
 
-{"Runway timeline": page_timeline, "Slot request": page_request,
+{"Live dashboard": lambda: dashboard.page_dashboard(get_conn), "Runway timeline": page_timeline, "Slot request": page_request,
  "Conflict alerts": page_conflicts, "Audit & security": page_audit}[page]()
